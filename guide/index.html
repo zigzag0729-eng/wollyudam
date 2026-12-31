@@ -624,20 +624,6 @@ body:not([data-view="walk"]) #wx{display:none}
 @media(prefers-color-scheme:dark){.evc.red{--cw:#ff9a8f}}
 .ev119{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;font-size:14.5px}.ev119 b{font-size:22px}
 .evlink{margin-top:12px}
-
-/* 사진으로 따라오기: 홈에 바로 보이고, 누르면 크게 */
-#home:not([data-stage="a"]) #homePhotos{display:none}
-#homePhotos .hh{margin-top:26px}
-.tiles.five .tile:last-child{grid-column:span 2}
-.pstep{display:flex;align-items:stretch;margin-bottom:10px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:inherit;text-decoration:none;overflow:hidden}
-.pimg{flex:0 0 44%;position:relative;min-height:138px;background:var(--paper2)}
-.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pimg.two img{width:calc(50% - 1px)}.pimg.two img+img{left:auto;right:0}
-.ptx{flex:1;min-width:0;align-self:center;padding:12px 14px;font-size:14px;line-height:1.55;color:var(--ink2)}.ptx b{display:block;margin-bottom:4px;font-size:15.5px;color:var(--ink)}
-@media(min-width:760px){.pimg{min-height:210px}}
-#photos .track{display:grid;gap:14px;overflow:visible;margin:0;padding:0}
-#photos .slide .ph{aspect-ratio:auto}#photos .slide .ph img{display:block;height:auto}
-#photos .cnavrow,#photos .dots{display:none}
 </style>
 </head>
 <body data-kind="home">
@@ -658,11 +644,6 @@ body:not([data-view="walk"]) #wx{display:none}
     <div class="stage" role="tablist" data-tl="quick_title"><button type="button" role="tab" id="stage-a" data-s="a" aria-controls="tiles"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><circle class="d" cx="12" cy="12" r="10"/><path class="l" d="M12 2a10 10 0 0 1 0 20 13 13 0 0 0 0-20Z"/></svg><span data-t="sg_a"></span></button><button type="button" role="tab" id="stage-b" data-s="b" aria-controls="tiles"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><circle class="d" cx="12" cy="12" r="10"/><circle class="l" cx="12" cy="12" r="10"/></svg><span data-t="sg_b"></span></button><button type="button" role="tab" id="stage-c" data-s="c" aria-controls="tiles"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><circle class="d" cx="12" cy="12" r="10"/><path class="l" d="M12 2a10 10 0 0 0 0 20 13 13 0 0 1 0-20Z"/></svg><span data-t="sg_c"></span></button></div>
     <div class="tiles" id="tiles" role="tabpanel"></div>
     <section id="care" aria-labelledby="careT"><h2 id="careT"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4zM12 10v4.5M12 17.4v.1"/></svg><span data-t="care_t"></span></h2><div id="careRows"></div></section>
-    <section id="homePhotos"><div class="hh"><h2 data-t="photo_steps_title"></h2><a href="#/photos" data-t="evac_open"></a></div>
-      <a class="pstep" href="#/photos" data-ps="0"><span class="pimg"><img src="img/arrive-1.jpg" alt="" decoding="async"></span><span class="ptx"><b data-t="ps1_t"></b><span data-t="ps1_s"></span></span></a>
-      <a class="pstep" href="#/photos" data-ps="1"><span class="pimg"><img src="img/arrive-2.jpg" alt="" decoding="async"></span><span class="ptx"><b data-t="ps2_t"></b><span data-t="ps2_s"></span></span></a>
-      <a class="pstep" href="#/photos" data-ps="2"><span class="pimg"><img src="img/arrive-3.jpg" alt="" decoding="async"></span><span class="ptx"><b data-t="ps3_t"></b><span data-t="ps3_s"></span></span></a>
-      <a class="pstep" href="#/photos" data-ps="3"><span class="pimg two"><img src="img/door-manwol.jpg" alt="" decoding="async"><img src="img/door-choseung.jpg" alt="" decoding="async"></span><span class="ptx"><b data-t="ps4_t"></b><span data-t="ps4_s"></span></span></a></section>
     <section id="homeLoc"><div class="hh"><h2 data-t="loc_title"></h2></div>
     <div class="addrcard">
     <div class="addrrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><div><p class="addr" data-addr></p><p class="note" data-t="loc_addr_note"></p></div></div>
@@ -1550,7 +1531,7 @@ body:not([data-view="walk"]) #wx{display:none}
   var PAR={}; Object.keys(TAB).forEach(function(t){TAB[t].g.forEach(function(g){g[1].forEach(function(v){PAR[v]=t;});});});
   devs.forEach(function(d){PAR[d]='stay';});
   var ALIAS={top:'home',c1:'arrive',c2:'stay',c3:'stay',c4:'walk',c5:'leave',how:'appliances','dev-parking':'parking','dev-delivery':'delivery','dev-tour':'poster','dev-airport':'airport','dev-subroute':'dir','dev-busroute':'dir'};
-  var STAGE={a:['dir','entry','lock','parking','help'],b:['wifi','appliances','delivery','trash','food','tour'],c:['checkout','trash','lock','airport']};
+  var STAGE={a:['dir','photos','entry','lock','parking','help'],b:['wifi','appliances','delivery','trash','food','tour'],c:['checkout','trash','lock','airport']};
 
   var MOON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>';
   var NOSM='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4M7 13.5h4.5M7 11h2M14.5 11H17v2.5"/></svg>';
@@ -1575,7 +1556,7 @@ body:not([data-view="walk"]) #wx{display:none}
   function renderStage(){
     $$('.stage button').forEach(function(b){var on=b.dataset.s===stage;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;});
     var box=$('#tiles'), l=STAGE[stage]; $('#home').dataset.stage=stage;
-    box.classList.toggle('four',l.length===4); box.classList.toggle('five',l.length===5); box.setAttribute('aria-labelledby','stage-'+stage);
+    box.classList.toggle('four',l.length===4); box.setAttribute('aria-labelledby','stage-'+stage);
     box.innerHTML=l.map(function(v){return '<a class="tile" href="#/'+v+'"><span class="ri">'+ICO[v]+'</span><span><b>'+tr(V[v][0])+'</b><small>'+tr(V[v][1])+'</small></span></a>';}).join('');
   }
   function setStage(s,focus){stage=s;try{localStorage.setItem('wollyudam_stage',s);}catch(e){}renderStage();if(focus)$('#stage-'+s).focus();}
@@ -1645,7 +1626,6 @@ body:not([data-view="walk"]) #wx{display:none}
     e.preventDefault();
     if(a.dataset.ev!=null) target=$$('#evlist .food')[+a.dataset.ev]||null;
     if(a._el) target=a._el;
-    if(a.dataset.ps>0) target=$$('#track .slide')[a.dataset.ps];
     nav(a.getAttribute('href').replace(/^#\/?/,'')||'home');
   });
   $('.back').addEventListener('click',function(){
